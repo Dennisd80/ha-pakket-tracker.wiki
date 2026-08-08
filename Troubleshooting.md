@@ -39,3 +39,25 @@ een template gebruiken met `{code}` en optioneel `{postal_code}`.
 De bezorgteller telt alleen unieke pakketten wanneer ze via de ontvangstactie
 worden bevestigd. Controleer daarom de bevestigingsmelding en gebruik geen
 zichtbare pakketstand als cumulatieve teller.
+
+## Barcode-loze dubbele bron
+
+Een pakket zonder barcode kan niet veilig tussen e-mail en Parcel Aggregator
+worden samengevoegd zonder risico op het samenvoegen van twee verschillende
+pakketten. De integratie houdt daarom bewust beide bronnen apart. Gebruik een
+carrier-regel die de trackingcode betrouwbaar extraheert als je dit wilt
+voorkomen.
+
+## Privacy bij postcode in een trackinglink
+
+Een custom URL-template met `{postal_code}` kan de postcode in het
+`tracking_url`-attribuut zetten. Home Assistant Recorder kan dat attribuut
+opslaan. Gebruik daarom bij voorkeur alleen `{code}`, of sluit de betreffende
+summary-sensor uit in Recorder, bijvoorbeeld:
+
+```yaml
+recorder:
+  exclude:
+    entities:
+      - sensor.pakket_tracker_totaal_open
+```
