@@ -7,11 +7,7 @@ Vervang entiteiten door jouw eigen entity-id's. Gebruik een notify-service die o
 ```yaml
 alias: Pakket probleem melden
 triggers:
-  - trigger: state
-    entity_id: sensor.pakket_tracker_problemen
-    from: "0"
-conditions:
-  - condition: numeric_state
+  - trigger: numeric_state
     entity_id: sensor.pakket_tracker_problemen
     above: 0
 actions:
@@ -24,19 +20,12 @@ mode: single
 
 ## Dagelijkse bevestiging
 
-```yaml
-alias: Pakketten bevestigen aan het einde van de dag
-triggers:
-  - trigger: time
-    at: "22:00:00"
-conditions:
-  - condition: numeric_state
-    entity_id: sensor.pakket_tracker_totaal_open
-    above: 0
-actions:
-  - action: pakket_tracker.send_confirmation_notification
-mode: single
-```
+De dagelijkse ontvangstbevestiging wordt niet via een automation-service
+gestuurd. Schakel in de configuratie-opties van Pakket Tracker
+`Dagelijkse ontvangstbevestiging` in, kies het gewenste tijdstip en vul een
+notify-service in. De integratie verstuurt dan zelf de actionable melding.
+Gebruik de service `pakket_tracker.confirm_received` alleen wanneer je vanuit
+een eigen automation alle zichtbare pakketten wilt bevestigen.
 
 ## Dashboard openen na een melding
 
@@ -61,8 +50,51 @@ mode: single
 De integratie levert ook `pakket_tracker_afhaalpunten` en per vervoerder
 sensoren zoals `bezorgd deze maand` en `bezorgd dit jaar`.
 
+## Melding wanneer een pakket bezorgd is
+
+```yaml
+alias: Bezorgd pakket melden
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.pakket_tracker_bezorgd_onbevestigd
+    above: 0
+actions:
+  - action: notify.mobile_app_telefoon
+    data:
+      title: "📦 Pakket bezorgd"
+      message: "Er is een pakket bezorgd. Controleer het Pakket Tracker-dashboard."
+      data:
+        url: "/lovelace/pakketten"
+mode: single
+```
+
+## Maandoverzicht
+
+De integratie levert per vervoerder én voor alle vervoerders sensoren zoals
+`Bezorgd deze maand` en `Bezorgd dit jaar`. Gebruik die sensoren rechtstreeks
+in een dashboard of maak er een maandelijkse melding mee:
+
+```yaml
+alias: Maandoverzicht pakketten
+triggers:
+  - trigger: time
+    at: "20:00:00"
+conditions:
+  - condition: template
+    value_template: "{{ now().day == 1 }}"
+actions:
+  - action: notify.mobile_app_telefoon
+    data:
+      title: "📦 Pakketten vorige maand"
+      message: "Bekijk de bezorgstatistieken in het Pakket Tracker-dashboard."
+      data:
+        url: "/lovelace/pakketten"
+mode: single
+```
+
 ## Veiligheidsregels
 
 - Gebruik `mode: single` voor meldingen die niet mogen stapelen.
 - Voeg een voorwaarde toe zodat een melding niet bij iedere scan opnieuw wordt verstuurd.
 - Zet geen trackingcode of afleveradres in een lockscreen-notificatie.
+- Entity-id's kunnen per installatie verschillen; controleer ze in **Instellingen → Apparaten & diensten → Entiteiten**.
