@@ -9,7 +9,7 @@ Pakket Tracker NL leest pakketstatussen uit een IMAP-mailbox en combineert die m
 - [Voorbeeldautomatiseringen](Automations.md)
 - [Vervoerders en aangepaste regels](Carriers.md)
 
-De actuele stabiele release is **0.5.0**.
+De actuele stabiele release is **0.5.1**.
 
 Welkom bij de wiki van Pakket Tracker NL.
 
