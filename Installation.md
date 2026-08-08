@@ -16,5 +16,9 @@ Gebruik voor Gmail of Outlook een app-wachtwoord of een andere IMAP-methode die 
 - Test de verbinding in de config flow.
 - Kies alleen relevante vervoerders om onnodige scans te beperken.
 - Vul optioneel een notify-service in voor de dagelijkse bevestiging.
+- Vul optioneel je postcode in als een Track & Trace-provider die gebruikt.
+
+Na installatie maakt de integratie per vervoerder Track & Trace-links en
+sensoren voor bezorgd totaal, deze week, deze maand en dit jaar aan.
 
 Na een wijziging is een integratieherlaadactie of Core-herstart nodig voordat nieuwe code/configuratie actief is.

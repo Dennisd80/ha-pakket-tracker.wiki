@@ -27,3 +27,15 @@ Controleer de YAML-inspringing en Jinja-blokken. Elk `{% for %}` moet exact éé
 ## Diagnostiek delen
 
 De diagnostics-uitvoer bevat geen mailboxinhoud of wachtwoord. Deel toch geen volledige e-mailheaders, adressen of trackingcodes publiek; anonimiseer ze eerst.
+
+## Track & Trace-link ontbreekt
+
+Controleer of de mail een herkenbare trackingcode bevat en of de vervoerder een
+`tracking_url`-template heeft. Een aangepaste vervoerder kan in de options flow
+een template gebruiken met `{code}` en optioneel `{postal_code}`.
+
+## Statistieken lijken te laag
+
+De bezorgteller telt alleen unieke pakketten wanneer ze via de ontvangstactie
+worden bevestigd. Controleer daarom de bevestigingsmelding en gebruik geen
+zichtbare pakketstand als cumulatieve teller.
