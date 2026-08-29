@@ -9,10 +9,12 @@ Pakket Tracker NL leest pakketstatussen uit een IMAP-mailbox en combineert die m
 - [Voorbeeldautomatiseringen](Automations.md)
 - [Vervoerders en aangepaste regels](Carriers.md)
 
-De actuele stabiele release is **0.5.1**.
+De actuele stabiele release is **0.6.2**.
 
 Welkom bij de wiki van Pakket Tracker NL.
 
-Nieuw in 0.5.0: Track & Trace-links, optionele postcode, bezorgstatistieken
-per vervoerder en periode, plus signalering van afhaalpunten en langdurig
-ongewijzigde pakketten.
+Nieuw in 0.6.2: Amazon-meldingen en de e-mail van de daadwerkelijke vervoerder
+(zoals DHL) worden bij exact dezelfde trackingcode samengevoegd. De
+vervoerderstatus blijft leidend en Amazon blijft als herkomst zichtbaar.
+De knop **Bezorging bevestigen** bevestigt uitsluitend al afgeleverde
+pakketten; zendingen onderweg blijven zichtbaar.

@@ -25,7 +25,9 @@ gestuurd. Schakel in de configuratie-opties van Pakket Tracker
 `Dagelijkse ontvangstbevestiging` in, kies het gewenste tijdstip en vul een
 notify-service in. De integratie verstuurt dan zelf de actionable melding.
 Gebruik de service `pakket_tracker.confirm_received` alleen wanneer je vanuit
-een eigen automation alle zichtbare pakketten wilt bevestigen.
+een eigen automation alle zichtbare pakketten wilt bevestigen. De knop
+**Bezorging bevestigen** in de dagelijkse melding bevestigt sinds v0.6.2
+alleen zendingen met status `delivered`; pakketten onderweg blijven openstaan.
 
 ## Dashboard openen na een melding
 

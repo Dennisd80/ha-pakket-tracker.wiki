@@ -8,6 +8,14 @@ Controleer app-wachtwoord, IMAP-server, SSL/poort en de mapnaam. Bij tijdelijke 
 
 Controleer of de vervoerder een trackingcode in de mail zet. Statusmails in dezelfde thread met precies één code worden samengevoegd. Threads met meerdere codes worden bewust niet samengevoegd om verschillende pakketten niet kwijt te raken.
 
+### Amazon en DHL worden nog afzonderlijk getoond
+
+De automatische samenvoeging werkt alleen wanneer beide mails exact dezelfde
+DHL-trackingcode bevatten. Controleer of de Amazon-mail een code begint met
+`JJD` of `JVGL` bevat en of DHL diezelfde code in de eigen mail zet. Een
+Amazon-bestelnummer is geen DHL-trackingcode en wordt niet gebruikt voor
+deduplicatie, om verschillende zendingen niet onterecht samen te voegen.
+
 ## Een nummer wordt ten onrechte als trackingcode gezien
 
 Gebruik bij een aangepaste numerieke regex altijd context zoals `tracking`, `barcode`, `zending` of `shipment`. Losse ordernummers, telefoonnummers en datums worden door de ingebouwde guard geweerd.

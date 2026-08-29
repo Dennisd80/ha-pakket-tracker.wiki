@@ -2,6 +2,14 @@
 
 De presets bevatten onder andere PostNL, DHL Parcel NL, DPD, Amazon, bol.com, AliExpress, USPS, UPS, FedEx, Trunkrs en Budbee.
 
+## Amazon en DHL
+
+Amazon verstuurt soms zowel een eigen statusmail als een mail van de
+daadwerkelijke bezorger. Bij een exact gelijke DHL-trackingcode (onder andere
+`JJD…` en `JVGL…`) behandelt Pakket Tracker dit als één zending. De DHL-status
+en -trackinglink krijgen voorrang; `Amazon.nl` blijft als herkomst zichtbaar.
+Zonder gedeelde barcode worden zendingen bewust niet samengevoegd.
+
 ## Aangepaste vervoerder
 
 Gebruik de options flow om een vervoerder toe te voegen. Vul minimaal in:
