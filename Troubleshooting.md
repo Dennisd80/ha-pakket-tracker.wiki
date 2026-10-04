@@ -1,5 +1,39 @@
 # Problemen oplossen
 
+## Mailboxstatus staat op `unknown` of `fout`
+
+Controleer bij `unknown` eerst of **0.7.1 of nieuwer** is geïnstalleerd en
+Home Assistant Core na de update is herstart. Versie 0.7.0 kon de waarde
+van deze nieuwe sensor nog niet tonen. Bij `fout` zijn de laatste geslaagde
+scan, het aantal opeenvolgende fouten en de scantijden beschikbaar als
+sensorattributen. Controleer daarna de IMAP-instellingen en de diagnostiek
+onder de Pakket Tracker-configuratie-entry.
+
+## Geen snelle scan na een nieuwe mail
+
+De snelle scan gebruikt optioneel het `imap_content`-event van Home Assistants
+ingebouwde IMAP-integratie. Controleer of deze tweede integratie werkelijk
+dezelfde server, gebruikersnaam en map gebruikt, of IMAP Push op jouw server
+werkt en of de afzender in Pakket Tracker is ingesteld. Alleen events met
+`initial: true` tellen mee. Extra scans zijn begrensd tot één per 20 seconden;
+de periodieke scan blijft altijd actief.
+
+## Geen pakketgebeurtenis of lege tijdlijn
+
+De eerste scan na de upgrade legt alleen een uitgangspunt vast. Oude
+statusmails worden niet opnieuw als gebeurtenissen gepubliceerd. De tijdlijn
+groeit pas als een zichtbaar pakket later van status verandert. Kijk in
+**Ontwikkelaarstools → Gebeurtenissen** naar bijvoorbeeld
+`pakket_tracker_parcel_delivered`. Als de lokale cache wordt verwijderd, kan
+de uitgangssituatie opnieuw beginnen.
+
+## HTML-mail wordt nog niet herkend
+
+Versie 0.7 leest trackinglinks uit HTML, ook als een tekstdeel aanwezig is.
+Een onbekende afzender, afwijkende code of ingekorte redirectlink kan nog
+steeds ontbreken. Controleer de ingestelde vervoerderregel en meld een
+geanonimiseerd voorbeeld; deel geen complete mail of echte barcode publiek.
+
 ## `invalid_auth` of IMAP-scanfout
 
 Controleer app-wachtwoord, IMAP-server, SSL/poort en de mapnaam. Bij tijdelijke netwerkproblemen blijft de laatst bekende data kort zichtbaar. Na drie opeenvolgende scanfouten markeert de coordinator de update als mislukt. Bekijk de sensorattributen `scan_error` en `consecutive_scan_failures`.
@@ -67,5 +101,8 @@ summary-sensor uit in Recorder, bijvoorbeeld:
 recorder:
   exclude:
     entities:
-      - sensor.pakket_tracker_totaal_open
+      - sensor.VERVANG_DOOR_JOUW_CENTRALE_TOTAALSENSOR
 ```
+
+De voorbeeldnaam hierboven is een invulplek. Controleer de echte entity-ID
+onder **Instellingen → Apparaten & diensten → Entiteiten**.

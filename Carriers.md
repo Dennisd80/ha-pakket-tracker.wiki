@@ -26,3 +26,8 @@ Voor numerieke codes: vereis altijd een label in de regex, bijvoorbeeld:
 ```
 
 Test een nieuwe regel eerst met een echte, geanonimiseerde mail. Een te brede regel kan ordernummers of datums als pakket herkennen.
+
+Vanaf 0.7 leest de parser ook trackinglinks in HTML-mail, zelfs als er
+daarnaast een tekstdeel is. De afzenderregel en trackingregex blijven
+belangrijk: een URL alleen bewijst nog niet dat een mail van de vervoerder
+komt. Pakket Tracker bezoekt de links niet.
